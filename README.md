@@ -612,6 +612,8 @@ Adding the ai agent to my projects tab.
 
 Security update. Lots of node packages updated in server and client side. Added also python program, what you can use by searching 2 weeks old node packages.
 
+## Version 122
+- Security updates. The objective is to update Node.js packages to address security vulnerabilities reported by GitHub and create a script to identify and update packages that are 2 weeks old or older. I created a script update_packages.sh to identify and update packages that are 2 weeks old or older.
 
 cd weatherstation/web_page/web_page
 cd weatherstation/web_page/web_page/client

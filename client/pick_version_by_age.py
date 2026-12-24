@@ -1,35 +1,35 @@
-#!/usr/bin/env python3
-import sys, json, datetime
+import sys
+from datetime import datetime, timedelta
 
-def main():
-    if len(sys.argv) < 2:
-        print("Usage: pick_version_by_age.py YYYY-MM-DD")
-        sys.exit(2)
-    cutoff = datetime.date.fromisoformat(sys.argv[1])
-    try:
-        data = json.load(sys.stdin)
-    except Exception as e:
-        print("Error: failed to read JSON from stdin:", e, file=sys.stderr)
-        sys.exit(3)
+def is_valid_package(line):
+    return '├──' in line
 
-    # data is mapping version -> iso-datetime string, plus created/modified keys
-    versions = []
-    for k, v in data.items():
-        if k in ("created", "modified"):
-            continue
-        try:
-            date = datetime.date.fromisoformat(v[:10])
-            versions.append((k, date))
-        except Exception:
-            continue
+def parse_line(line):
+    parts = line.split('├──')
+    if len(parts) > 1:
+        package_name = parts[1].strip()
+        return package_name
+    return None
 
-    valid = [v for v in versions if v[1] <= cutoff]
-    if not valid:
-        print("")  # no acceptable version
-        return
-    # sort by date then by semver-like fallback (string)
-    valid.sort(key=lambda x: (x[1], x[0]))
-    print(valid[-1][0])
+def get_outdated_packages(cutoff_date, node_modules_path):
+    outdated_packages = []
+    with open(node_modules_path, 'r') as file:
+        for line in file:
+            if is_valid_package(line):
+                package_name = parse_line(line)
+                if package_name:
+                    outdated_packages.append(package_name.split('@')[0].strip())
+    return outdated_packages
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) != 2:
+        print("Usage: python3 pick_version_by_age.py <cutoff_date>")
+        sys.exit(1)
+
+    cutoff_date_str = sys.argv[1]
+    cutoff_date = datetime.strptime(cutoff_date_str, '%Y-%m-%d')
+    node_modules_path = 'node_modules.txt'
+
+    outdated_packages = get_outdated_packages(cutoff_date, node_modules_path)
+    for package in outdated_packages:
+        print(package)
