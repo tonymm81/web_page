@@ -175,8 +175,20 @@ h3.MuiTypography-h3 {
 }
 
 .workTimeTabs {
-  background-color: rgba(252, 247, 247, 0.50);
-  color: white;
+  background-color: #f5f7fa;
+}
+
+.workTimeTabs .MuiTab-root {
+  color: #37474f;
+}
+
+.workTimeTabs .MuiTab-root.Mui-selected {
+  background-color: #e3f2fd;
+  color: #0d47a1;
+}
+
+.workTimeTabs .MuiTabs-indicator {
+  background-color: #0d47a1;
 }
 
 .listViewItems {
@@ -526,11 +538,6 @@ img {
     /*display:none;*/
   }
 
-  .workTimeTabs {
-    background-color: rgba(252, 247, 247, 0.50);
-
-  }
-
   .listViewItemsWorkTime {
     width: 100%;
     margin: 1px !important;
@@ -542,7 +549,6 @@ img {
   }
 
   .workTimeTabs {
-    color: white;
     font-size: 12px !important;
   }
 
